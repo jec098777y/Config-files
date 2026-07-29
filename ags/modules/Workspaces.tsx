@@ -42,11 +42,12 @@ export default function Hyprlandf() {
       if (i === focused_workspace.id) { //This is the .id i was talking about
         labels[i - 1].add_css_class("active")
         let width = 25
-        setInterval(() => { // the setInterval is basically: Do X every Yms
+        const interval = setInterval(() => { // the setInterval is basically: Do X every Yms, here we use it to animate the expanding workspace so it looks SMOOOOOOOOOOOOOOOOOOOOOOOOOOTH
           width++
           labels[i - 1].width_request = width
+          print("IM INCREASING THE WIDTH!")
           if (width == 40) {
-            stop() // uhhhh so actually this is an incorrect thing to do and i was supposed to do is clearInterval() somehow and this actually only works since it throws a fatal error... if it works it works
+            clearInterval(interval)
           }
         }, 5)
       }
@@ -58,11 +59,12 @@ export default function Hyprlandf() {
 
           labels[i - 1].remove_css_class("active")
           let width = 40
-          setInterval(() => {
+          const interval = setInterval(() => {
             width--
+            print("IM DECREASING THE WIDTH!")
             labels[i - 1].width_request = width
             if (width == 10) {
-              stop()
+              clearInterval(interval)
             }
           }, 5)
 
