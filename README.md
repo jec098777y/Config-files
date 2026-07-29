@@ -1,1 +1,1 @@
-My config files
+My config files for hyprland and Aylur's GTK Shell 
