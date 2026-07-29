@@ -45,7 +45,7 @@ export default function Hyprlandf() {
         const interval = setInterval(() => { // the setInterval is basically: Do X every Yms, here we use it to animate the expanding workspace so it looks SMOOOOOOOOOOOOOOOOOOOOOOOOOOTH
           width++
           labels[i - 1].width_request = width
-          print("IM INCREASING THE WIDTH!")
+
           if (width == 40) {
             clearInterval(interval)
           }
@@ -61,7 +61,7 @@ export default function Hyprlandf() {
           let width = 40
           const interval = setInterval(() => {
             width--
-            print("IM DECREASING THE WIDTH!")
+
             labels[i - 1].width_request = width
             if (width == 10) {
               clearInterval(interval)
